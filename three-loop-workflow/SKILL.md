@@ -4,7 +4,7 @@ description: Implement non-trivial code or contract-rule changes through Plan, B
 license: MIT
 compatibility: Assumes version control, project checks, and user decisions for irreversible actions and repair limits. Use independent review when available, otherwise section 5.
 metadata:
-  version: "3.5.1"
+  version: "3.5.2"
 ---
 
 # Three-Loop Workflow
@@ -13,9 +13,12 @@ metadata:
 
 Own the assigned implementation: its plan, changes, evidence, review, and repairs.
 The implementer can be the parent or an assigned executor.
-When a coordinator exists, leave task allocation, dependencies, shared interfaces, and integration ownership with it.
-Request required roles or scheduling changes from that coordinator. Do not recursively coordinate other tasks.
-Route user decision requests through the coordinator.
+
+When a coordinator exists:
+- As an implementer without a coordination assignment, leave task allocation, dependencies, shared interfaces, and integration ownership with your immediate coordinator. Request required roles, scheduling changes, and user decisions through it. Do not delegate.
+- As an explicitly assigned team lead, follow the assigned orchestration contract within host-supported permissions.
+
+This skill neither grants dispatch authority nor defines hierarchy policy.
 Without a coordinator, manage the change and required roles directly.
 Implementation depth and execution mode are separate. Direct execution does not remove required review.
 

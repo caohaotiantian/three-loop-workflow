@@ -16,7 +16,7 @@ The skill is four Markdown files plus its `LICENSE`: `SKILL.md`, which is always
 
 ## What's new
 
-**v3.5.1** replaces the mandated simplified-English standard with judgment-based writing rules aligned with the global instructions.
+**v3.5.2** clarifies implementer and explicitly assigned team-lead roles without changing implementation or review gates.
 See [CHANGELOG.md](./CHANGELOG.md) for the changes.
 
 [**Why v3**](./docs/why-v3.md) — what v3.0.0 cut, what it kept and on what evidence, and what nobody
@@ -63,12 +63,12 @@ Everything else is a default: the agent leaves one only for a stated reason, you
 
 Three-loop-workflow owns each assigned implementation, including its plan, changes, evidence, review, and repairs.
 The implementer can be the parent or an assigned executor.
-When Orchestrate coordinates work, it owns task allocation, dependencies, shared interfaces, integration ownership, and overall acceptance.
+Orchestrate's assigned contract defines coordination ownership.
 Execution mode and implementation depth remain separate. Direct execution does not remove required implementation gates.
 
 Use the supplied implementation plan path and reference shared requirements.
-Return artifact revisions, evidence, review state, and unresolved requests to the coordinator.
-Request scheduling changes instead of recursively coordinating other tasks.
+Return artifact revisions, evidence, review state, and unresolved requests to your immediate coordinator.
+Follow the role boundary in `three-loop-workflow/SKILL.md` for implementer requests and explicitly assigned team-lead responsibilities.
 Without a coordinator, manage the change and required roles directly.
 
 New coordinated work shares `.agent/<task-id>/` with delegated plans under `tasks/<slice-id>/plan.md`.

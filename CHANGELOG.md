@@ -2,6 +2,12 @@
 
 Full version history for the three-loop-workflow skill. See [README.md](./README.md) for what the skill is, when it applies, and how to install it.
 
+## v3.5.2 — coordination role clarification (2026-11-14)
+
+- Distinguish implementer requests through the immediate coordinator from explicitly assigned team-lead work.
+- Keep team leads within their assigned orchestration contract and host permissions. The skill grants no dispatch authority and defines no hierarchy policy.
+- Preserve implementation depth, independent review, and repair gates.
+
 ## v3.5.1 — writing guidance without a mandated standard (2026-10-31)
 
 - Replace the mandated simplified-English standard with judgment-based rules, applied under Grice's Cooperative Principle.
