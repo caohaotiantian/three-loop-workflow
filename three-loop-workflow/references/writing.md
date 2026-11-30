@@ -42,21 +42,3 @@ Use tables for comparisons, options, and key-value groups. Use lists for sequenc
 Use HTML for interaction or rich presentation. Inspect it in a browser before delivery when one is available.
 If visual verification is unavailable, state the gap. Do not claim a browser check.
 Keep terminal diagrams small. Avoid style directives the renderer cannot show. Correct a diagram that contradicts the text.
-
-## Records and memory
-
-With a coordinator, follow its record lifecycle; otherwise apply these rules to implementation records and project-root MEMORY.md.
-Read only selector entries whose reuse condition matches the task, finding relevant headings first when no selector exists.
-New work does not read old task records: resume through the named task's HANDOFF.md and its next-action references.
-Extract named sections before reading, since a link needs no recursive read; required checks and reviews still inspect complete artifacts.
-Admit a working fact only for unfinished decisions, actions, acceptance, or recovery, and replace a changed fact in place. Remove an accepted TODO row when no unfinished dependency needs it.
-Before closure, resolve or transfer obligations and confirm that modifying commands stopped; an unknown command prevents closure.
-Keep the closed result and its evidence receipt, and remove the recovery route and active-selector entry, retaining evidence under project policy.
-At completion, review available session information and disclose relevant missing context.
-Admit memory only for a sourced, reusable fact absent from authoritative instructions or documentation.
-Give each entry its scope, reuse and invalidation conditions, and a source date where relevant.
-Replace corrections, and remove duplicates, superseded entries, and their selector pointers.
-Exclude secrets, transcripts, temporary status, and unsupported habits; memory grants no authorization.
-Reread affected entries before saving, serialize writers, and reconcile concurrent changes.
-Share only the applicable sections with a new context, and report unavailable relevant memory.
-If nothing qualifies, write nothing: no completion history, no-change outcomes, or review dates.

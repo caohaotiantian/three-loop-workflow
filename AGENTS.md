@@ -1,4 +1,4 @@
-# CLAUDE.md — three-loop-workflow skill repo
+# AGENTS.md — three-loop-workflow skill repo
 
 <!-- Anchor map: a v2 convention the skill no longer reads; kept because accept-release.sh checks these headings -->
 - _repo-workflow_       → "## Development Workflow"
@@ -34,7 +34,7 @@ findings before counting them**.
 Any edit that changes a rule in a file under _load-bearing-docs_ is a **Deep** change by the skill's own
 depth triggers. A typo or formatting fix in one of those files is still Direct.
 
-Apply the record lifecycle in `three-loop-workflow/references/writing.md`, or the coordinator's continuity rules when one exists.
+Apply the record lifecycle in `three-loop-workflow/references/records-and-learning.md`, or the coordinator's continuity rules when one exists.
 Read only applicable project memory and the identified active task's recovery route.
 Local historical plans and evidence remain available for explicit questions. Their presence does not require entry reads.
 
@@ -87,7 +87,7 @@ Protected by the full cycle:
 - `three-loop-workflow/references/*.md`
 - `scripts/**` — the acceptance gate and its harnesses. A weakened gate reads as coverage that is not
   there, which is the defect this repo has shipped more than once, so relaxing one is never a Direct edit.
-- `CLAUDE.md`
+- `AGENTS.md`
 
 `lint-skill.sh` checks routing in both directions, and only in the literal `references/<name>.md` form:
 every file under `references/` must be cited that way from `SKILL.md`, and every such citation in a

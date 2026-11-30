@@ -12,11 +12,11 @@ A disciplined workflow for non-trivial software changes, packaged as a portable 
 
 - **`three-loop-workflow/`** — a Claude skill that operationalizes the workflow. Drop this folder into Claude Code or Claude.ai and Claude will follow it on any non-trivial code change.
 
-The skill is four Markdown files plus its `LICENSE`: `SKILL.md`, which is always loaded; `references/deep.md`, which only Deep work reads; `references/parallel.md`, which only work split across writers reads; and `references/writing.md`, which selects writing rules by text type. They are the single source of truth.
+The package contains its license, the entry point and four references. The references cover Deep work, parallel writers, writing, and project records and learning.
 
 ## What's new
 
-**v3.5.2** clarifies implementer and explicitly assigned team-lead roles without changing implementation or review gates.
+**v3.6.0** asks you to confirm the observable result, scope and acceptance before implementation. A coordinator obtains this confirmation once for the whole task. Verified delivery, substantive feedback and informative repairs prompt a review of lessons that can change future work.
 See [CHANGELOG.md](./CHANGELOG.md) for the changes.
 
 [**Why v3**](./docs/why-v3.md) — what v3.0.0 cut, what it kept and on what evidence, and what nobody
@@ -45,17 +45,18 @@ Most agentic coding failures share a pattern: rushing into implementation, picki
 
 | Depth | When | What runs |
 |---|---|---|
-| **Direct** | An obvious small edit whose correctness is visible or covered by an existing check. Non-trivial behavior changes use Standard or Deep, even with tests. A changed default cannot be Direct | Make the change and run the checks. No plan or reviewer is required. Report checks and results in one line |
+| **Direct** | An obvious small edit whose correctness is visible or covered by an existing check. Non-trivial behavior changes use Standard or Deep, even with tests. A changed default cannot be Direct | Confirm the result and check in one sentence, then make the change and run the checks. No plan or reviewer is required. Report checks and results in one line |
 | **Standard** | The default for behavior changes | Plan → build → evidence → **one** independent review → triage → fix, scaled to the change: a one-line change gets a one-line plan and one short review |
 | **Deep** | Only when a trigger fires: a breaking change to a contract consumed outside the repository; an irreversible effect outside the repository; a changed rule in a file the project treats as a contract; alternatives that commit to different structures | Standard, plus `references/deep.md`: Decisions written before choosing, a rollback, sourced external claims, an independent read of the plan, and Close checks, with a final whole-change review if it was built in phases — and the extras for the trigger that fired, including two reviewers for the first two triggers |
 
-Five hard constraints are the only rules that are not defaults:
+Six hard constraints are the only rules that are not defaults:
 
 1. **A change above Direct requires independent review.** Use available independent reviewers first. For missing roles, follow the fallback in `SKILL.md` section 5. It uses complete artifacts and reports self-review separately. Stronger independence requirements still apply.
 2. **Run the project's checks.** A check that could not be run is not a check that passed.
 3. **The hand-off reports what was observed**, not what was intended.
 4. **A change to who can reach what** — authentication, authorization, secrets, a new path for untrusted input — is never Direct.
 5. **An action outside the repository that cannot be undone waits for you**: pushing to a shared branch, deploying, writing real data, sending anything.
+6. **Confirm every new implementation** before edits or write-enabled assignments. Read-only discovery can proceed. An explicitly approved plan carries forward into resumed and delegated work.
 
 Everything else is a default: the agent leaves one only for a stated reason, your project's guide overrides any of them, and the means are the agent's. Evidence is proportionate — **no new unit test is required by default**, and the skill names where one is the wrong check (UI rendering, wiring, configuration, thin calls to external services, one-off scripts, prose). Where a person clicks, types or calls the change, a context that did not write it drives that path.
 
@@ -74,10 +75,7 @@ Without a coordinator, manage the change and required roles directly.
 New coordinated work shares `.agent/<task-id>/` with delegated plans under `tasks/<slice-id>/plan.md`.
 Reuse the current task's canonical directory. Keep durable check and review evidence beside each plan.
 The final change description reports delivery. An active task's `HANDOFF.md` selects its next recovery action.
-Follow the record lifecycle in `references/writing.md`, or the coordinator's continuity rules when present.
-New work does not load old task records. Read applicable memory through its selector, with details loaded only as needed.
-At completion, remove finished work from active records and review memory for qualifying changes.
-A review may produce no write. With a coordinator, submit sourced memory candidates instead of editing shared memory.
+Use `references/records-and-learning.md` for standalone recovery and iteration reviews. New tasks read matching project memory through its selector. A named handoff leads to the latest confirmed terms. At verified delivery, substantive feedback or an informative repair, ask which future decision should change. Keep one-off requests with the task. Preserve stated preferences within their scope and correct obsolete knowledge at its source. When nothing qualifies, leave memory unchanged. With a coordinator, send sourced observations to it so affected workers receive current guidance.
 
 ## When the skill applies
 
@@ -96,7 +94,7 @@ If no Deep trigger fires, Deep is wrong. One risky corner raises its own depth, 
 The skill is **self-contained**: no plugins, hooks, scripts or named tools.
 It assumes version control, project checks, and access to `references/deep.md` when a Deep trigger applies.
 It uses independent review when available, with the fallback in `SKILL.md` section 5.
-It requires user decisions for irreversible external actions and the repair stop conditions in section 6.
+It requires user confirmation before implementation and user decisions for irreversible external actions and the repair stop conditions in section 6.
 
 ### Claude Code
 
@@ -204,6 +202,7 @@ Your guide overrides any of the skill's defaults, so a project that keeps plans 
 │   ├── references/
 │   │   ├── deep.md                   Read only when a Deep trigger fires
 │   │   ├── parallel.md               Read only when writers run at once
+│   │   ├── records-and-learning.md   Project memory, recovery and iteration guidance
 │   │   └── writing.md                Writing rules by text type
 │   └── LICENSE
 ├── scripts/

@@ -78,10 +78,11 @@ SHIPPED="three-loop-workflow/LICENSE
 three-loop-workflow/SKILL.md
 three-loop-workflow/references/deep.md
 three-loop-workflow/references/parallel.md
+three-loop-workflow/references/records-and-learning.md
 three-loop-workflow/references/writing.md"
 got=$(find three-loop-workflow -type f | LC_ALL=C sort)
-[ "$got" = "$SHIPPED" ] && ok "the shipped file set is exactly the five expected files" \
-  || bad "the shipped file set differs from the expected five: $(printf '%s' "$got" | tr '\n' ' ')"
+[ "$got" = "$SHIPPED" ] && ok "the shipped file set is exactly the six expected files" \
+  || bad "the shipped file set differs from the expected six: $(printf '%s' "$got" | tr '\n' ' ')"
 [ ! -e three-loop-workflow/scripts ] && ok "no scripts directory in the shipped skill" \
   || bad "a scripts/ directory is back in the shipped skill"
 echo "== version agrees with the changelog, in both languages =="
@@ -147,7 +148,7 @@ grep -qF '56.5%' docs/why-v2.md && grep -qF '56.5%' docs/why-v2-cn.md \
 # workflow — where a stale reference misroutes a reader or a script. Deliberately out of scope:
 #   .agent/                             gitignored working state
 #   docs/design/, docs/implementation/, CHANGELOG*   frozen history; retro-editing is forbidden
-#   README*, docs/why-v2*, docs/announcement*, CLAUDE.md   describe v1 in the past tense on purpose
+#   README*, docs/why-v2*, docs/announcement*, AGENTS.md   describe v1 in the past tense on purpose
 # The last group is re-checked positively below, so the exclusion cannot hide a live reference.
 V1='loop-1-design|loop-2-implementation|loop-3-|l3-phase|check-consistency|review-panel|multi-voter|optional-subagents|light-mode|end-to-end-review|escalation-rules|failure-retrospective|claude-md-integration|validate-commit-msg|require-plan'
 
@@ -156,10 +157,10 @@ hits=$(grep -rlE "$V1" --include='*.md' --include='*.js' --include='*.sh' --incl
   three-loop-workflow tests .github 2>/dev/null)
 [ -z "$hits" ] && ok "no stale v1 path references" || bad "stale v1 paths in: $hits"
 hits=$(grep -rn 'v2/' --include='*.md' --include='*.js' --include='*.sh' --include='*.json' --include='*.yml' \
-  three-loop-workflow tests .github CLAUDE.md 2>/dev/null)
+  three-loop-workflow tests .github AGENTS.md 2>/dev/null)
 [ -z "$hits" ] && ok "no v2/ path references" || bad "v2/ paths remain: $hits"
 # The retired v2 surface. check-workflow-syntax and gate-fixtures are NOT in this pattern: they are live
-# repository tooling now. README, CLAUDE.md and CHANGELOG are out of scope, because they name the v2
+# repository tooling now. README, AGENTS.md and CHANGELOG are out of scope, because they name the v2
 # files in the past tense.
 V2='phase\.js|sim-phase|three-loop-workflow/scripts|references/(plan|build|close|escalation|orchestration|maintenance|platforms)\.md'
 hits=$(grep -rnE "$V2" --include='*.md' --include='*.js' --include='*.sh' --include='*.yml' tests .github 2>/dev/null)
@@ -168,19 +169,19 @@ hits=$(grep -rlE '\b(L1|L2|L3)\b|Full Mode|Light Mode|two-generation' \
   --include='*.md' three-loop-workflow tests 2>/dev/null)
 [ -z "$hits" ] && ok "no v1 vocabulary in skill or tests" || bad "v1 vocabulary in: $hits"
 
-echo "== CLAUDE.md names v1 only to retire it =="
-grep -qE "v1.s vocabulary .*is \*\*retired" CLAUDE.md \
-  && ok "Language Policy declares v1 vocabulary retired" || bad "CLAUDE.md no longer retires v1 vocabulary"
-if grep -nE "$V1" CLAUDE.md | grep -qvE 'was|were|had been|are all gone|deleted|retired|bypassable'; then
-  bad "CLAUDE.md references a v1 path outside a retirement sentence:"
-  grep -nE "$V1" CLAUDE.md | grep -vE 'was|were|had been|are all gone|deleted|retired|bypassable'
+echo "== AGENTS.md names v1 only to retire it =="
+grep -qE "v1.s vocabulary .*is \*\*retired" AGENTS.md \
+  && ok "Language Policy declares v1 vocabulary retired" || bad "AGENTS.md no longer retires v1 vocabulary"
+if grep -nE "$V1" AGENTS.md | grep -qvE 'was|were|had been|are all gone|deleted|retired|bypassable'; then
+  bad "AGENTS.md references a v1 path outside a retirement sentence:"
+  grep -nE "$V1" AGENTS.md | grep -vE 'was|were|had been|are all gone|deleted|retired|bypassable'
 else
-  ok "every v1 path mention in CLAUDE.md is past-tense"
+  ok "every v1 path mention in AGENTS.md is past-tense"
 fi
 
-echo "== CLAUDE.md anchor map resolves =="
+echo "== AGENTS.md anchor map resolves =="
 for r in "Development Workflow" "Load-Bearing Documents" "Language Policy" "Common Commands" "Engineering Norms"; do
-  grep -qF "## $r" CLAUDE.md && ok "role heading: $r" || bad "role heading missing: $r"
+  grep -qF "## $r" AGENTS.md && ok "role heading: $r" || bad "role heading missing: $r"
 done
 
 echo "== recomputed metrics: v2.0.0, the release the published docs describe =="
@@ -281,7 +282,8 @@ budget() {
 budget three-loop-workflow/SKILL.md                    2000
 budget three-loop-workflow/references/deep.md           650
 budget three-loop-workflow/references/parallel.md       375
-budget three-loop-workflow/references/writing.md        910
+budget three-loop-workflow/references/records-and-learning.md 370
+budget three-loop-workflow/references/writing.md        540
 prose_now=$(words three-loop-workflow/SKILL.md three-loop-workflow/references/*.md)
 [ "$prose_now" -le 3775 ] && ok "the whole prose surface is $prose_now words (backstop 3775)" \
                           || bad "the prose surface has grown to $prose_now words — the per-file budgets can both pass while the set still grows"
@@ -330,7 +332,7 @@ for lit in "$pr_v1" "$pr_v2" "$d_v1" "$d_v2"; do
 done
 
 echo "== cross-file claim consistency =="
-ALLMD="README.md README-cn.md CLAUDE.md CHANGELOG.md CHANGELOG-cn.md docs/announcement-v2.0.0.md docs/announcement-v2.0.0-cn.md docs/why-v2.md docs/why-v2-cn.md docs/why-v3.md docs/why-v3-cn.md tests/README.md"
+ALLMD="README.md README-cn.md AGENTS.md CHANGELOG.md CHANGELOG-cn.md docs/announcement-v2.0.0.md docs/announcement-v2.0.0-cn.md docs/why-v2.md docs/why-v2-cn.md docs/why-v3.md docs/why-v3-cn.md tests/README.md"
 h=$(grep -n 'all 20 v1\|20 v1 files\|20 个 v1 文件' $ALLMD 2>/dev/null)
 [ -z "$h" ] && ok "leftover-file count is 18 everywhere" || bad "stale '20 v1 files' claim: $h"
 h=$(grep -rn '\.agent/accept\.sh' $ALLMD three-loop-workflow tests 2>/dev/null)
@@ -424,9 +426,9 @@ fi
 echo "== packaged .skill carries the skill and nothing else =="
 pkg=$(mktemp -d)/x.skill
 zip -qr "$pkg" three-loop-workflow/
-chk "archive entry count" "$(unzip -Z1 "$pkg" | grep -vc '/$')" "5"
+chk "archive entry count" "$(unzip -Z1 "$pkg" | grep -vc '/$')" "6"
 [ "$(unzip -Z1 "$pkg" | grep -v '/$' | LC_ALL=C sort)" = "$SHIPPED" ] \
-  && ok "the archive holds exactly the expected five files" || bad "the archive's file set differs from the expected five"
+  && ok "the archive holds exactly the expected six files" || bad "the archive's file set differs from the expected six"
 unzip -Z1 "$pkg" | grep -qE "$V1" && bad "a v1 file is inside the .skill" || ok "no v1 file in .skill"
 unzip -Z1 "$pkg" | grep -q 'three-loop-workflow/SKILL.md' && ok "SKILL.md in .skill" || bad "SKILL.md not in .skill"
 rm -rf "$(dirname "$pkg")"
