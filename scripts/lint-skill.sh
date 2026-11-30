@@ -6,7 +6,7 @@
 #
 # Grep is the right instrument here, and only here: these are properties of prose, where the presence or
 # absence of a form IS the property. Control flow is never checked this way in this repository (see
-# CLAUDE.md, "On gating"). This script is the one home of every regex below; negative-test.sh holds
+# AGENTS.md, "On gating"). This script is the one home of every regex below; negative-test.sh holds
 # samples, one per alternative, and requires each to fail the check that owns it.
 set -uo pipefail
 if [ "$#" -ne 1 ] || [ ! -d "$1" ]; then
