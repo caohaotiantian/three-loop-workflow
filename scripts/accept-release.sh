@@ -282,8 +282,8 @@ budget() {
 budget three-loop-workflow/SKILL.md                    2000
 budget three-loop-workflow/references/deep.md           650
 budget three-loop-workflow/references/parallel.md       375
-budget three-loop-workflow/references/records-and-learning.md 380
-budget three-loop-workflow/references/writing.md        550
+budget three-loop-workflow/references/records-and-learning.md 370
+budget three-loop-workflow/references/writing.md        540
 prose_now=$(words three-loop-workflow/SKILL.md three-loop-workflow/references/*.md)
 [ "$prose_now" -le 3775 ] && ok "the whole prose surface is $prose_now words (backstop 3775)" \
                           || bad "the prose surface has grown to $prose_now words — the per-file budgets can both pass while the set still grows"

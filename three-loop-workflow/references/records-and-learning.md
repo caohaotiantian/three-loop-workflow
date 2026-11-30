@@ -2,9 +2,11 @@
 
 ## Entry and recovery
 
-At entry, read the project memory selector and the entries matching the task. If there is no selector, find relevant headings first. Apply the guidance when proposing the outcome and acceptance. Resume a named task through its HANDOFF.md and next-action references to the latest confirmed terms. New tasks skip historical records. Required reviews still read their complete artifacts.
+Read matching entries from the project memory selector, or relevant headings if none exists. Apply them when proposing outcomes and acceptance. Resume named work through HANDOFF.md. New tasks skip historical records. Required reviews read complete artifacts.
 
-Use the coordinator's record conventions when assigned. Otherwise keep working records for unfinished decisions, actions, acceptance and recovery. Replace changed facts in place. Remove accepted TODO rows once dependencies no longer need them.
+Follow the coordinator's record conventions when assigned. For standalone handoff or deferred work, create or update HANDOFF.md before transfer or pause. Name the next action and point to the latest confirmed terms, pending changes and required evidence.
+
+Keep working records for unfinished decisions, actions, acceptance and recovery. Replace changed facts in place. Remove accepted TODO rows once dependencies clear.
 
 ## Iteration review
 
