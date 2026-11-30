@@ -1,26 +1,17 @@
 ---
 name: three-loop-workflow
-description: Implement non-trivial code or contract-rule changes through Plan, Build, and Close. Also use for pre-landing review. Exclude questions, exploration, and obvious small edits.
+description: Implement non-trivial code or contract-rule changes through Plan, Build, and Close. Also use for pre-landing review. Use Direct for an obvious small edit when invoked. Exclude questions and read-only exploration.
 license: MIT
-compatibility: Assumes version control, project checks, and user decisions for irreversible actions and repair limits. Use independent review when available, otherwise section 5.
+compatibility: Assumes version control, project checks, and user confirmation of implementation outcomes and decisions on irreversible actions and repair limits. Use independent review when available, otherwise section 5.
 metadata:
-  version: "3.5.2"
+  version: "3.6.0"
 ---
 
 # Three-Loop Workflow
 
 **Plan → Build → Close**, at a depth chosen from the stakes.
 
-Own the assigned implementation: its plan, changes, evidence, review, and repairs.
-The implementer can be the parent or an assigned executor.
-
-When a coordinator exists:
-- As an implementer without a coordination assignment, leave task allocation, dependencies, shared interfaces, and integration ownership with your immediate coordinator. Request required roles, scheduling changes, and user decisions through it. Do not delegate.
-- As an explicitly assigned team lead, follow the assigned orchestration contract within host-supported permissions.
-
-This skill neither grants dispatch authority nor defines hierarchy policy.
-Without a coordinator, manage the change and required roles directly.
-Implementation depth and execution mode are separate. Direct execution does not remove required review.
+The implementer owns the plan, changes, evidence, review and repairs. Without a coordinator, manage the change and required roles directly. Otherwise, route decisions and role requests through your immediate coordinator. This skill grants no dispatch authority. A leaf cannot delegate. An appointed team lead coordinates only within its assigned authority and host permissions. Implementation depth is independent of execution mode.
 
 **Hard constraints**, the only rules that are not defaults:
 
@@ -29,6 +20,7 @@ Implementation depth and execution mode are separate. Direct execution does not 
 3. The hand-off reports what was observed, not what was intended.
 4. A change to who can reach what (authentication, authorization, secrets, a new path for untrusted input) is never Direct.
 5. An action outside the repository that cannot be undone waits for the user: pushing to a shared branch, deploying, writing real data, sending anything.
+6. Before implementation edits or write-enabled assignments, obtain the user's confirmation of the outcome, scope and acceptance criteria. The root coordinator obtains it once for the task. Executors inherit the latest confirmed terms.
 
 **Everything else is a default:** leave one only for a stated reason. The project's guide overrides any default, and the means are yours.
 
@@ -36,11 +28,15 @@ Implementation depth and execution mode are separate. Direct execution does not 
 
 **Apply the text-type, reply, and visual rules in `references/writing.md` to this task's writing.**
 
+## Start
+
+Consult applicable project knowledge using `references/records-and-learning.md`. Read-only discovery and necessary planning records may precede confirmation. For a new implementation, show the observable result, boundaries and how you will verify success. A Direct edit needs only a sentence. Present consequential choices with a recommendation and reason. Wait for the user's reply. If corrected, present the revised terms for confirmation. Proceed immediately when the user explicitly approves those terms or asks to implement an already confirmed plan.
+
 ## 1. Depth
 
 Take the lightest depth that fits.
 
-- **Direct:** an obvious small edit whose correctness is visible or covered by an existing check. A non-trivial behavior change is Standard or Deep, even with tests. A typo fix can be Direct. A changed default cannot. Make the change and run the checks. No plan or reviewer is required. Report the change, checks, results, and absence of review in one line.
+- **Direct:** an obvious small edit whose correctness is visible or covered by an existing check. A non-trivial behavior change is Standard or Deep, even with tests. A typo fix can be Direct. A changed default cannot. After confirmation, make the change and run the checks. No plan or reviewer is required. Report the change, checks, results, and absence of review in one line.
 - **Standard:** the default for behavior changes.
 - **Deep:** only when a trigger fires:
   1. a breaking change to a contract consumed outside this repository;
@@ -66,18 +62,20 @@ For assigned work, use the supplied plan path and reference shared scope and acc
 Keep implementation details there. Leave global task records with the coordinator.
 Preserve existing canonical task directories. For delegated plans, default to `.agent/<task>/tasks/<slice-id>/plan.md`.
 
-When two readings of the request need different work, state yours in the Goal, show it and the Accept to the user, and wait; if no one can answer, proceed on your reading and mark it unconfirmed in the hand-off. Ask about real product, scope or risk decisions with options, a recommendation and a rationale, never deciding silently; record the answer in the plan.
+Record the confirmed outcome, acceptance and user decisions. Leave implementation choices within the agreed scope to their owner.
 
 When a defect's cause is unknown, finding it is the task: its Accept is a reproduction; plan the fix after it.
 
 ## 3. Build
 
 - Every changed line traces to the Goal or a Decision. No abstraction, configurability or error handling nobody needs.
-- If the code, or a fix, contradicts the plan, stop and correct the plan openly, not at the end.
+- If the work contradicts the plan, correct it openly. Pause affected implementation when the outcome, scope, risk trade-off or acceptance changes. Obtain confirmation of the revision through the original user contact and update affected assignments.
 - Stay within assigned files and interfaces. If these need changes, pause affected work and request a revised assignment.
 - **Parallel reading, isolated writing.** Use a separate working tree for each concurrent writer (`references/parallel.md`).
 - For integration work, run checks and review against the merged change. Passing slice checks do not establish integrated acceptance.
 - Where a document quotes a figure that a command produces, cite the command beside the figure, or have a check recompute it.
+
+After verified delivery, substantive user feedback or a repair that explains a failure, apply the iteration review in `references/records-and-learning.md`.
 
 For durable work, store check results in `evidence/checks.md` beside the plan.
 Record criteria, commands, revisions, results, evidence links, and invalidation conditions.
@@ -133,8 +131,7 @@ or non-blocking. Do not modify code.
 ## 7. Close: the hand-off
 
 The hand-off is the final change description. A coordinator's HANDOFF.md instead provides resume instructions.
-Apply selective reads and record lifecycle rules in `references/writing.md`.
-With a coordinator, return sourced memory candidates and leave shared updates with it.
+Check the result against the latest confirmed acceptance criteria. Follow the closure rules in `references/records-and-learning.md`.
 
 At Standard and Deep, the change description carries:
 

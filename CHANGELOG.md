@@ -2,6 +2,12 @@
 
 Full version history for the three-loop-workflow skill. See [README.md](./README.md) for what the skill is, when it applies, and how to install it.
 
+## v3.6.0 — confirm outcomes and learn from iterations (2026-11-30)
+
+- Confirm outcomes, scope and acceptance before starting implementation, including Direct edits. Reuse the latest explicit confirmation for continued or delegated work.
+- Pause affected work when an accepted outcome changes. Verify delivery against the revised terms.
+- Move record lifecycle guidance into `references/records-and-learning.md`. Review scoped, sourced lessons at verified delivery, substantive feedback and informative repairs. Notify affected workers of corrections.
+
 ## v3.5.2 — coordination role clarification (2026-11-14)
 
 - Distinguish implementer requests through the immediate coordinator from explicitly assigned team-lead work.
