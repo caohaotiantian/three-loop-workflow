@@ -68,7 +68,7 @@ When a defect's cause is unknown, finding it is the task: its Accept is a reprod
 
 ## 3. Build
 
-- Every changed line traces to the Goal or a Decision. No abstraction, configurability or error handling nobody needs.
+- Every changed line serves the Goal or a Decision. Trace new layers, options and fallbacks to actual callers or contracts. Replace narration with clear names or control flow.
 - If the work contradicts the plan, correct it openly. Pause affected implementation when the outcome, scope, risk trade-off or acceptance changes. Obtain confirmation of the revision through the original user contact and update affected assignments.
 - Stay within assigned files and interfaces. If these need changes, pause affected work and request a revised assignment.
 - **Parallel reading, isolated writing.** Use a separate working tree for each concurrent writer (`references/parallel.md`).
@@ -92,7 +92,7 @@ Store findings, triage, reviewer identity, and repair rounds in `evidence/review
 
 ## 5. Review
 
-The reviewer gets the whole change (or, for a change built in phases, the whole phase), the plan and the repository, not your summary or reasoning. Whole means every file the change adds, modifies or deletes, new untracked files included; a review of an empty or incomplete diff is not a clean review. Direct needs no reviewer; Standard gets one.
+Give the reviewer the repository, plan and complete change or phase, without your summary or reasoning. Include added, modified, deleted and untracked files. An empty or incomplete diff cannot pass review. Direct needs no reviewer; Standard gets one.
 
 **Unavailable independent reviews or reads:** use available independent contexts first.
 For missing roles, inspect the complete artifacts specified above, not your recollection of the work.
@@ -113,6 +113,7 @@ or non-blocking. Do not modify code.
 3. Is the new behavior shown by evidence, a test or an observed
    outcome, that fails without the change? Ask for nothing more.
 4. Does anything fall outside the Goal or inside a Non-goal?
+   Where does the change obscure a decision a maintainer needs to trace or modify?
 5. Is the plan itself wrong?
 ```
 
@@ -124,7 +125,7 @@ or non-blocking. Do not modify code.
 
 - A fix repairs what a confirmed finding cites, at its root cause, everywhere the same defect occurs.
 - New machinery is new work: a new check, harness, guard, abstraction or test file becomes a named follow-up, not part of the fix. Add a failing test only for a confirmed correctness bug, and extend an existing test file.
-- After each fix, the reviewer re-checks only the fix: are the cited findings resolved, and did the fix introduce anything? A fix plus its re-check is a round.
+- Each fix and its scoped re-check count as one round. The reviewer checks for resolved findings and newly introduced defects.
 
 **Stop and ask the user** when a round leaves the confirmed findings unchanged, a fix grows into files or machinery the plan did not cover, or blocking findings remain after the third round. Bring the unresolved findings verbatim, what was tried, where it breaks with real output, the options (revise the plan, accept a documented risk, drop the item as a follow-up, split the machinery out) and your recommendation. Never lower the bar silently.
 
