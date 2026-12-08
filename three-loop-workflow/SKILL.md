@@ -68,7 +68,7 @@ When a defect's cause is unknown, finding it is the task: its Accept is a reprod
 
 ## 3. Build
 
-- Every changed line serves the Goal or a Decision. Trace new layers, options and fallbacks to actual callers or contracts. Replace narration with clear names or control flow.
+- Every changed line serves the Goal or a Decision. Trace new abstractions, options and error handling to actual callers or contracts.
 - If the work contradicts the plan, correct it openly. Pause affected implementation when the outcome, scope, risk trade-off or acceptance changes. Obtain confirmation of the revision through the original user contact and update affected assignments.
 - Stay within assigned files and interfaces. If these need changes, pause affected work and request a revised assignment.
 - **Parallel reading, isolated writing.** Use a separate working tree for each concurrent writer (`references/parallel.md`).
@@ -125,7 +125,7 @@ or non-blocking. Do not modify code.
 
 - A fix repairs what a confirmed finding cites, at its root cause, everywhere the same defect occurs.
 - New machinery is new work: a new check, harness, guard, abstraction or test file becomes a named follow-up, not part of the fix. Add a failing test only for a confirmed correctness bug, and extend an existing test file.
-- Each fix and its scoped re-check count as one round. The reviewer checks for resolved findings and newly introduced defects.
+- After each fix, the reviewer re-checks only the fix: are the cited findings resolved, and did the fix introduce anything? A fix plus its re-check is a round.
 
 **Stop and ask the user** when a round leaves the confirmed findings unchanged, a fix grows into files or machinery the plan did not cover, or blocking findings remain after the third round. Bring the unresolved findings verbatim, what was tried, where it breaks with real output, the options (revise the plan, accept a documented risk, drop the item as a follow-up, split the machinery out) and your recommendation. Never lower the bar silently.
 
