@@ -16,7 +16,7 @@ The package contains its license, the entry point and four references. The refer
 
 ## What's new
 
-**v3.6.0** asks you to confirm the observable result, scope and acceptance before implementation. A coordinator obtains this confirmation once for the whole task. Verified delivery, substantive feedback and informative repairs prompt a review of lessons that can change future work.
+**v3.6.1** asks implementers to identify which callers or contracts need a new abstraction, option or error handler. Reviewers look for decisions the change makes harder to trace or modify.
 See [CHANGELOG.md](./CHANGELOG.md) for the changes.
 
 [**Why v3**](./docs/why-v3.md) — what v3.0.0 cut, what it kept and on what evidence, and what nobody

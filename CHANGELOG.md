@@ -2,6 +2,11 @@
 
 Full version history for the three-loop-workflow skill. See [README.md](./README.md) for what the skill is, when it applies, and how to install it.
 
+## v3.6.1 — review maintainability (2026-12-08)
+
+- During Build, trace new abstractions, options and error handling to actual callers or contracts.
+- During Review, identify changes that obscure a decision a maintainer needs to trace or modify.
+
 ## v3.6.0 — confirm outcomes and learn from iterations (2026-11-30)
 
 - Confirm outcomes, scope and acceptance before starting implementation, including Direct edits. Reuse the latest explicit confirmation for continued or delegated work.
